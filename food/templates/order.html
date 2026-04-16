@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .order-container {
+            max-width: 600px;
+            margin: 50px auto;
+            animation: slideInDown 0.6s ease-in-out;
+        }
+
+        .order-header {
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            animation: fadeInScale 0.8s ease-in-out;
+        }
+
+        .order-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease-in-out 0.2s backwards;
+        }
+
+        .order-content img {
+            width: 100%;
+            max-height: 300px;
+            margin: 20px 0;
+            animation: fadeInScale 0.8s ease-in-out 0.3s backwards;
+        }
+
+        .form-group {
+            margin: 20px 0;
+            animation: fadeInUp 0.6s ease-in-out backwards;
+        }
+
+        .form-group label {
+            display: block;
+            color: #ff5e62;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff5e62;
+            box-shadow: 0 0 15px rgba(255, 94, 98, 0.3);
+            background: #fff9f8;
+        }
+
+        .quantity-input {
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            margin-top: 20px;
+            animation: fadeInUp 0.8s ease-in-out 0.4s backwards;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+            animation: fadeIn 0.8s ease-in-out 0.5s backwards;
+        }
+
+        .back-link a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            display: inline-block;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .back-link a:hover {
+            background: rgba(255,255,255,0.4);
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="order-container">
+            <div class="order-header">
+                <h2>Order {{ item.name }} 🛒</h2>
+            </div>
+
+            <div class="order-content">
+                <img src="{{ item.img }}" alt="{{ item.name }}">
+
+                <h3 style="color: #ff5e62;">{{ item.name }}</h3>
+                <p style="font-size: 20px; color: #333;">Price: <strong>₹{{ item.price }}</strong></p>
+
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input 
+                            type="number" 
+                            name="quantity" 
+                            id="quantity"
+                            class="quantity-input"
+                            placeholder="Enter quantity" 
+                            min="1" 
+                            max="10"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group" style="background: #f9f9f9; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                        <p style="margin: 0; color: #666;">Total: <strong style="font-size: 18px; color: #ff5e62;">₹<span id="totalPrice">{{ item.price }}</span></strong></p>
+                    </div>
+
+                    <button type="submit" class="submit-button">Proceed to Payment 💳</button>
+                </form>
+
+                <div class="back-link">
+                    <a href="/menu">← Back to Menu</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const price = { item.price };
+        const quantityInput = document.getElementById('quantity');
+        const totalPriceSpan = document.getElementById('totalPrice');
+
+        quantityInput.addEventListener('input', function() {
+            const quantity = parseInt(this.value) || 1;
+            const total = quantity * price;
+            totalPriceSpan.textContent = total;
+            totalPriceSpan.style.animation = 'pulse 0.3s ease-in-out';
+        });
+
+        // Set default value
+        quantityInput.value = 1;
+    </script>
+</body>
+</html>

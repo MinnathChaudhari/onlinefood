@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .payment-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            animation: slideInDown 0.6s ease-in-out;
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInScale 0.8s ease-in-out;
+        }
+
+        .payment-header h2 {
+            font-size: 2.5em;
+            margin: 0;
+            background: linear-gradient(135deg, #ff5e62 0%, #ffb347 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: colorShift 3s ease-in-out infinite;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease-in-out 0.2s backwards;
+        }
+
+        .payment-method {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .method-btn {
+            width: 100%;
+            padding: 20px;
+            border: 3px solid #ff5e62;
+            background: white;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            color: #ff5e62;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: slideInLeft 0.5s ease-in-out;
+        }
+
+        .method-btn:hover {
+            background: linear-gradient(135deg, #ff5e62 0%, #ffb347 100%);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 94, 98, 0.4);
+        }
+
+        .method-btn.active {
+            background: linear-gradient(135deg, #ff5e62 0%, #ffb347 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 94, 98, 0.4);
+        }
+
+        .method-emoji {
+            font-size: 24px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .form-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease-in-out 0.3s backwards;
+        }
+
+        .form-section h3 {
+            margin-top: 0;
+            color: #ff5e62;
+            border-bottom: 3px solid #ff5e62;
+            padding-bottom: 10px;
+            animation: slideInRight 0.6s ease-in-out;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .input-group input[type="text"],
+        .input-group input[type="email"],
+        .input-group input[type="tel"],
+        .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #ff5e62;
+            box-shadow: 0 0 10px rgba(255, 94, 98, 0.3);
+            background: #fff9f8;
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .upi-section,
+        .cod-section,
+        .wallet-section,
+        .netbanking-section {
+            display: none;
+        }
+
+        .upi-section.active,
+        .cod-section.active,
+        .wallet-section.active,
+        .card-section.active,
+        .netbanking-section.active {
+            display: block;
+            animation: fadeInUp 0.5s ease-in-out;
+        }
+
+        .order-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            animation: slideInRight 0.8s ease-in-out;
+        }
+
+        .order-summary h4 {
+            margin-top: 0;
+            color: #ff5e62;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-item.total {
+            font-weight: bold;
+            font-size: 18px;
+            color: #ff5e62;
+            border-bottom: none;
+            margin-top: 10px;
+        }
+
+        .pay-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff5e62 0%, #ffb347 100%);
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-in-out 0.4s backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pay-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.2);
+            transition: left 0.3s ease;
+        }
+
+        .pay-button:hover:before {
+            left: 100%;
+        }
+
+        .pay-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 94, 98, 0.4);
+        }
+
+        .pay-button:active {
+            transform: translateY(0);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes colorShift {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(20deg); }
+        }
+
+        .divider-line {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff5e62, transparent);
+            margin: 20px 0;
+            animation: lineExpand 1.5s ease-in-out infinite;
+        }
+
+        @keyframes lineExpand {
+            0%, 100% {
+                background-size: 100% 100%;
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="payment-container">
+            <div class="payment-header">
+                <h2>Payment 💳</h2>
+                <p>Select your preferred payment method</p>
+            </div>
+
+            <div class="order-summary">
+                <h4>Order Summary</h4>
+                <div class="summary-item">
+                    <span>Item:</span>
+                    <span>{{ session.get('order', {}).get('item', 'N/A') }}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Quantity:</span>
+                    <span>{{ session.get('order', {}).get('quantity', 'N/A') }}</span>
+                </div>
+                <div class="summary-item total">
+                    <span>Total Amount:</span>
+                    <span>₹{{ session.get('order', {}).get('total', 'N/A') }}</span>
+                </div>
+            </div>
+
+            <div class="divider-line"></div>
+
+            <div class="payment-methods">
+                <div class="payment-method">
+                    <button class="method-btn active" onclick="selectMethod('card')">
+                        <span class="method-emoji">💳</span>
+                        Card
+                    </button>
+                </div>
+                <div class="payment-method">
+                    <button class="method-btn" onclick="selectMethod('upi')">
+                        <span class="method-emoji">📱</span>
+                        UPI
+                    </button>
+                </div>
+                <div class="payment-method">
+                    <button class="method-btn" onclick="selectMethod('wallet')">
+                        <span class="method-emoji">👛</span>
+                        Wallet
+                    </button>
+                </div>
+                <div class="payment-method">
+                    <button class="method-btn" onclick="selectMethod('netbanking')">
+                        <span class="method-emoji">🏦</span>
+                        Net Banking
+                    </button>
+                </div>
+                <div class="payment-method">
+                    <button class="method-btn" onclick="selectMethod('cod')">
+                        <span class="method-emoji">🚚</span>
+                        Cash on Delivery
+                    </button>
+                </div>
+            </div>
+
+            <form method="POST" id="paymentForm">
+                <!-- CARD PAYMENT -->
+                <div class="card-section active" id="cardSection">
+                    <div class="form-section">
+                        <h3>💳 Credit/Debit Card</h3>
+                        <div class="input-group">
+                            <label>Cardholder Name</label>
+                            <input type="text" name="card_holder" placeholder="John Doe" id="cardholderInput">
+                        </div>
+                        <div class="input-group">
+                            <label>Card Number</label>
+                            <input type="text" name="card_number" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCardNumber(this)">
+                        </div>
+                        <div class="card-row">
+                            <div class="input-group">
+                                <label>Expiry Date (MM/YY)</label>
+                                <input type="text" name="expiry" placeholder="12/25" maxlength="5" oninput="formatExpiry(this)">
+                            </div>
+                            <div class="input-group">
+                                <label>CVV</label>
+                                <input type="text" name="cvv" placeholder="123" maxlength="4">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPI PAYMENT -->
+                <div class="upi-section" id="upiSection">
+                    <div class="form-section">
+                        <h3>📱 UPI Payment</h3>
+                        <div class="input-group">
+                            <label>UPI ID</label>
+                            <input type="text" name="upi_id" placeholder="yourname@bankname" id="upiInput">
+                        </div>
+                        <p style="color: #666; font-size: 12px; margin-top: 15px;">You will be redirected to your UPI app to complete the payment.</p>
+                    </div>
+                </div>
+
+                <!-- WALLET PAYMENT -->
+                <div class="wallet-section" id="walletSection">
+                    <div class="form-section">
+                        <h3>👛 Digital Wallet</h3>
+                        <div class="input-group">
+                            <label>Select Wallet</label>
+                            <select name="wallet_type" id="walletType">
+                                <option value="">Choose a wallet</option>
+                                <option value="googlepay">Google Pay</option>
+                                <option value="applepay">Apple Pay</option>
+                                <option value="paypal">PayPal</option>
+                                <option value="paytm">Paytm</option>
+                                <option value="phonepe">PhonePe</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Email/Phone</label>
+                            <input type="text" name="wallet_email" placeholder="your@email.com or 9876543210" id="walletInput">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NET BANKING PAYMENT -->
+                <div class="netbanking-section" id="netbankingSection">
+                    <div class="form-section">
+                        <h3>🏦 Net Banking</h3>
+                        <div class="input-group">
+                            <label>Select Your Bank</label>
+                            <select name="bank_name" id="bankName">
+                                <option value="">Choose your bank</option>
+                                <option value="sbi">State Bank of India (SBI)</option>
+                                <option value="hdfc">HDFC Bank</option>
+                                <option value="icici">ICICI Bank</option>
+                                <option value="axis">Axis Bank</option>
+                                <option value="pnb">Punjab National Bank</option>
+                                <option value="boi">Bank of India</option>
+                                <option value="kotak">Kotak Mahindra Bank</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CASH ON DELIVERY -->
+                <div class="cod-section" id="codSection">
+                    <div class="form-section">
+                        <h3>🚚 Cash on Delivery</h3>
+                        <p style="color: #666; margin: 15px 0;">Pay when you receive your order!</p>
+                        <div class="input-group" style="margin-top: 20px;">
+                            <label style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" name="cod_confirm" id="codConfirm" style="width: auto; cursor: pointer;">
+                                I agree to pay on delivery
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider-line"></div>
+
+                <button type="submit" class="pay-button" id="payButton">Pay Now 💰</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function selectMethod(method) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.method-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Hide all sections
+            document.getElementById('cardSection').classList.remove('active');
+            document.getElementById('upiSection').classList.remove('active');
+            document.getElementById('walletSection').classList.remove('active');
+            document.getElementById('netbankingSection').classList.remove('active');
+            document.getElementById('codSection').classList.remove('active');
+
+            // Add active class to clicked button and show corresponding section
+            event.target.closest('.method-btn').classList.add('active');
+
+            if (method === 'card') {
+                document.getElementById('cardSection').classList.add('active');
+                document.getElementById('payButton').textContent = 'Pay Now 💳';
+            } else if (method === 'upi') {
+                document.getElementById('upiSection').classList.add('active');
+                document.getElementById('payButton').textContent = 'Pay Now 📱';
+            } else if (method === 'wallet') {
+                document.getElementById('walletSection').classList.add('active');
+                document.getElementById('payButton').textContent = 'Pay Now 👛';
+            } else if (method === 'netbanking') {
+                document.getElementById('netbankingSection').classList.add('active');
+                document.getElementById('payButton').textContent = 'Pay Now 🏦';
+            } else if (method === 'cod') {
+                document.getElementById('codSection').classList.add('active');
+                document.getElementById('payButton').textContent = 'Confirm Order 🚚';
+            }
+        }
+
+        function formatCardNumber(input) {
+            let value = input.value.replace(/\s/g, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            input.value = formattedValue;
+        }
+
+        function formatExpiry(input) {
+            let value = input.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            input.value = value;
+        }
+    </script>
+</body>
+</html>

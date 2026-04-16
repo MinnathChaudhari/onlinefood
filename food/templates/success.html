@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .success-container {
+            max-width: 500px;
+            margin: 100px auto;
+            animation: slideInDown 0.6s ease-in-out;
+        }
+
+        .success-box {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            animation: fadeInUp 0.8s ease-in-out 0.2s backwards;
+        }
+
+        .success-emoji {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        .success-box h2 {
+            color: #ff5e62;
+            font-size: 32px;
+            margin: 20px 0;
+            animation: slideInDown 0.6s ease-in-out;
+        }
+
+        .success-message {
+            color: #666;
+            font-size: 16px;
+            margin: 20px 0;
+            line-height: 1.6;
+            animation: fadeInUp 0.8s ease-in-out 0.2s backwards;
+        }
+
+        .success-checkmark {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 5px solid #ff5e62;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            animation: scaleIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s backwards;
+        }
+
+        .action-buttons {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            animation: fadeInUp 0.8s ease-in-out 0.4s backwards;
+        }
+
+        .success-box a button {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .secondary-button {
+            background: #f5f5f5 !important;
+            color: #ff5e62 !important;
+        }
+
+        .secondary-button:hover {
+            background: #eeeeee !important;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-container">
+            <div class="success-box">
+                <div class="success-checkmark">✓</div>
+                <h2>Order Successful! 🎉</h2>
+                <p class="success-message">
+                    Your order has been placed successfully!<br>
+                    Thank you for your order. We'll prepare it right away.
+                </p>
+                <div class="action-buttons">
+                    <a href="/menu"><button>Back to Menu 🍽️</button></a>
+                    <a href="/logout"><button class="secondary-button">Logout 🚪</button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

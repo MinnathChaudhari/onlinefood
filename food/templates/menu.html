@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-header {
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            animation: slideInDown 0.8s ease-in-out;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            padding: 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .card h3 {
+            color: #ff5e62;
+            margin: 10px 0;
+            animation: slideInUp 0.5s ease-in-out;
+        }
+
+        .card p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .footer-section {
+            margin-top: 40px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-in-out 0.5s backwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="menu-container">
+            <div class="menu-header">
+                <h2>🍽️ Food Menu</h2>
+                <p style="color: white; font-size: 16px;">Select your favorite dish</p>
+            </div>
+
+            <div class="menu-grid">
+                {% for item in menu %}
+                <div class="card">
+                    <img src="{{ item.img }}" alt="{{ item.name }}">
+                    <h3>{{ item.name }}</h3>
+                    <p>₹{{ item.price }}</p>
+                    <a href="/order/{{ item.id }}"><button>Order</button></a>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="footer-section">
+                <a href="/logout">🚪 Logout</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
